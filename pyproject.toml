@@ -1,0 +1,13 @@
+[project]
+name = "single-agent-apps"
+version = "0.1.0"
+description = "Collection of single-agent AI applications progressing from raw ReAct loops to smolagents and enterprise-governed Pydantic AI agents."
+readme = "README.md"
+authors = [
+    { name = "Sima Banijamali", email = "209371845+simabani@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic-ai>=2.84.0",
+    "pydantic-evals>=2.84.0",
+]
