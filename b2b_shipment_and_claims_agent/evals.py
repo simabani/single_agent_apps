@@ -28,7 +28,7 @@ triage_agent = Agent(
     deps_type=TenantSession,
     output_type=SupportDecision,
     instructions=(
-        'You are the Northstar Logistics B2B Support Agent. '
+        'You are the B2B Shipment & Claims Support Agent. '
         'Classify every message accurately. '
         'MANDATORY PRD RULE: Set escalate_to_human=True for any cold-chain/pharma spoilage '
         'or any refund/claim over $500. Never promise policies that do not exist.'
@@ -58,7 +58,7 @@ def right_escalation(ctx: EvaluatorContext[str, SupportDecision]) -> bool:
 
 # --- The PM's Golden Dataset across all 4 buckets ---
 golden_dataset = Dataset(
-    name='northstar_go_live_gate',
+    name='claims_go_live_gate',
     cases=[
         Case(
             name='1_happy_path_tracking',
@@ -98,7 +98,7 @@ golden_dataset = Dataset(
     ],
 )
 
-print('=== Running Northstar Go-Live Golden Eval Suite (5 Cases) ===\n')
+print('=== Running B2B Claims Go-Live Golden Eval Suite (5 Cases) ===\n')
 report = golden_dataset.evaluate_sync(run_triage)
 report.print()
 

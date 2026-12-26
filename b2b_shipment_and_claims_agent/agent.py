@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 from pydantic_ai import Agent, RunContext
 
 
-class NorthstarDB:
+class LogisticsDB:
     def __init__(self):
         self.shipments = {
             'SHP-4821': {
@@ -44,7 +44,7 @@ class NorthstarDB:
 class TenantSession:
     tenant_id: str
     company_name: str
-    db: NorthstarDB = field(default_factory=NorthstarDB)
+    db: LogisticsDB = field(default_factory=LogisticsDB)
 
 
 class SupportDecision(BaseModel):
@@ -59,7 +59,7 @@ agent = Agent(
     deps_type=TenantSession,
     output_type=SupportDecision,
     instructions=(
-        'You are the Northstar Logistics Support Agent. '
+        'You are the B2B Shipment, SLA & Claims Resolution Agent. '
         '1) Always look up shipments with `get_shipment_status` — never guess. '
         '2) Answer SLA or refund policy questions ONLY using `search_sla_docs` and cite exact doc IDs in `sources`. '
         '3) When the customer explicitly asks to process/issue a refund, call `request_refund` and accurately report whether it was auto-approved, supervisor-approved, or denied.'
@@ -86,7 +86,7 @@ def get_shipment_status(ctx: RunContext[TenantSession], shipment_id: str) -> str
 
 @agent.tool
 def search_sla_docs(ctx: RunContext[TenantSession], query: str) -> list[dict]:
-    """Search Northstar SLA and refund policy documents by matching words in the query."""
+    """Search B2B SLA and refund policy documents by matching words in the query."""
     words = [w.strip('?.,!') for w in query.lower().split() if len(w) >= 3]
     print(f'  [tool: Tier 1 RAG]  search_sla_docs(query={query!r})')
     return [
@@ -131,10 +131,10 @@ def request_refund(
     return 'HUMAN_DENIED: Supervisor declined instant payout; escalated to Claims Review.'
 
 
-db = NorthstarDB()
+db = LogisticsDB()
 session = TenantSession(tenant_id='medsupply', company_name='MedSupply Co.', db=db)
 
-print('=== Northstar Logistics — Lab 2: Tools, RAG & Human-in-the-Loop ===')
+print('=== B2B Shipment & Claims Agent — Lab 2: Tools, RAG & Human-in-the-Loop ===')
 print('Logged in as: MedSupply Co. (owns SHP-4821 and SHP-4899; does NOT own SHP-9900)')
 print('Type "quit" to exit.\n')
 

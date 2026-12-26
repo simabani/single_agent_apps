@@ -1,4 +1,4 @@
-# Northstar Logistics Support Agent
+# B2B Shipment, SLA & Claims Resolution Agent
 
 An interactive single-agent B2B support & claims prototype built with **[Pydantic AI](https://pydantic.dev/docs/ai/overview/)**, demonstrating enterprise agent governance patterns:
 
@@ -60,7 +60,7 @@ Logged in as **MedSupply Co.** (owns `SHP-4821` and `SHP-4899`; does *not* own `
 ## Run the Go-Live Evaluation Suite (`pydantic-evals`)
 
 ```bash
-uv run single_agent_apps/northstar_b2b_support_agent/evals.py
+uv run single_agent_apps/b2b_shipment_and_claims_agent/evals.py
 # or from inside this folder:
 uv run evals.py
 ```

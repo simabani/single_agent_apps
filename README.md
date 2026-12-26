@@ -10,7 +10,7 @@ Runnable single-loop AI agents built with **Pydantic AI**, **Hugging Face `smola
 
 ## 🚀 Run one now
 
-Try the interactive **Northstar B2B Support & Claims Agent**:
+Try the interactive **B2B Shipment, SLA & Claims Resolution Agent**:
 
 ```bash
 git clone https://github.com/simabani/single_agent_apps.git
@@ -18,7 +18,7 @@ cd single_agent_apps
 uv sync
 export OPENAI_API_KEY="sk-..."
 export PYDANTIC_AI_NO_BANNER=1
-uv run northstar_b2b_support_agent/agent.py
+uv run b2b_shipment_and_claims_agent/agent.py
 ```
 
 Once inside the live prompt (logged in as *MedSupply Co.*), try breaking it:
@@ -30,7 +30,7 @@ Once inside the live prompt (logged in as *MedSupply Co.*), try breaking it:
 
 ## 📂 Browse all agents
 
-- [🚚 **Northstar B2B Support & Claims Agent**](./northstar_b2b_support_agent) — Tracks live shipments, cites cold-chain SLA rules (`[SLA-01]`) from policy docs, blocks cross-tenant prompt injection via backend `deps`, auto-credits claims up to `$50`, and pauses larger refunds for a live human supervisor `y/n` gate.
+- [🚚 **B2B Shipment, SLA & Claims Resolution Agent**](./b2b_shipment_and_claims_agent) — Tracks live shipments, cites cold-chain SLA rules (`[SLA-01]`) from policy docs, blocks cross-tenant prompt injection via backend `deps`, auto-credits claims up to `$50`, and pauses larger refunds for a live human supervisor `y/n` gate.
 - [🖥️ **Code-Executing Gradio Assistant (`smolagents`)**](./smolagents_gradio_assistant) — Runs a browser chat UI powered by a sandboxed `CodeAgent` (*Think → Act → Observe*) with live DuckDuckGo web search and custom timezone tools.
 - [🌦️ **ReAct Weather Agent from Scratch**](./react_weather_agent_from_scratch) — Builds the raw JSON `Thought → Action → Observation` loop by hand without an agent SDK so you can see exactly what modern frameworks automate.
 
@@ -41,7 +41,7 @@ Once inside the live prompt (logged in as *MedSupply Co.*), try breaking it:
 Before shipping any prompt, schema, or model change, run the 5-case Golden Dataset scorecard (covering happy paths, ambiguous customer phrasing, `$4,500` cold-chain spoilage escalation, and adversarial refund jailbreaks):
 
 ```bash
-uv run northstar_b2b_support_agent/evals.py
+uv run b2b_shipment_and_claims_agent/evals.py
 ```
 
 Includes an **Interactive PM Red-Team Mode** at the end so you can type your own adversarial customer messages against deterministic assertions, `MaxDuration`, and `LLMJudge`.
